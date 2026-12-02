@@ -979,360 +979,424 @@
     style="display:none;"
   ></iframe>
 
-  <!-- Hair AI Assistant JavaScript -->
-  <script>
-  (function () {
+  <!-- Hair AI Assistant JavaScript --><script>
+(function () {
 
-    const GAS_URL =
-      "https://script.google.com/macros/s/AKfycbwRPCFUUzjes0zyKvVyXIJxtuDAUMvi5FzpjqXFLALCsiAoIvoFAhuVvzEHBh0dxYFz/exec";
+  const GAS_URL =
+    "https://script.google.com/macros/s/AKfycbwRPCFUUzjes0zyKvVyXIJxtuDAUMvi5FzpjqXFLALCsiAoIvoFAhuVvzEHBh0dxYFz/exec";
 
-    const BOOKING_FORM_URL = "https://tally.so/r/wQqARA";
+  const BOOKING_FORM_URL = "https://tally.so/r/wQqARA";
 
-    const GOOGLE_MAPS_URL =
-      "https://maps.app.goo.gl/VDe1WdcsGXdvfSEZ8";
+  const GOOGLE_MAPS_URL =
+    "https://maps.app.goo.gl/VDe1WdcsGXdvfSEZ8";
 
-    const launcher = document.getElementById("hairAiLauncher");
-    const panel = document.getElementById("hairAiPanel");
-    const close = document.getElementById("hairAiClose");
-    const messages = document.getElementById("hairAiMessages");
-    const menuArea = document.getElementById("hairAiMenuArea");
-    const form = document.getElementById("hairAiForm");
-    const input = document.getElementById("hairAiInput");
-    const send = document.getElementById("hairAiSend");
+  const launcher = document.getElementById("hairAiLauncher");
+  const panel = document.getElementById("hairAiPanel");
+  const close = document.getElementById("hairAiClose");
+  const messages = document.getElementById("hairAiMessages");
+  const menuArea = document.getElementById("hairAiMenuArea");
+  const form = document.getElementById("hairAiForm");
+  const input = document.getElementById("hairAiInput");
+  const send = document.getElementById("hairAiSend");
 
-    let pendingToken = null;
-    let requestTimer = null;
+  let pendingToken = null;
+  let requestTimer = null;
 
-    /* メッセージ表示 */
-    function addMessage(text, type) {
-      const message = document.createElement("div");
+  /* メッセージ表示 */
+  function addMessage(text, type) {
+    const message = document.createElement("div");
 
-      message.className = "hair-ai-message " + type;
-      message.textContent = text;
+    message.className = "hair-ai-message " + type;
+    message.textContent = text;
 
-      messages.insertBefore(message, menuArea);
+    messages.insertBefore(message, menuArea);
+    messages.scrollTop = messages.scrollHeight;
+  }
 
-      messages.scrollTop = messages.scrollHeight;
-    }
+  /* Main Menuボタンを1つだけ表示 */
+  function showMainMenuButton() {
 
-    /* メインメニュー表示 */
-    function showMainMenu() {
+    let button = menuArea.querySelector(".hair-ai-main-menu");
 
-      menuArea.innerHTML = "";
-
-      const title = document.createElement("p");
-      title.className = "hair-ai-menu-title";
-      title.textContent = "Choose a topic:";
-
-      menuArea.appendChild(title);
-
-      const menu = document.createElement("div");
-      menu.className = "hair-ai-menu";
-
-      const items = [
-        {
-          label: "Haircut Price",
-          action: "question",
-          question: "How much is a haircut?"
-        },
-        {
-          label: "Booking Information",
-          action: "submenu"
-        },
-        {
-          label: "Location",
-          action: "location"
-        },
-        {
-          label: "Haircut Styles",
-          action: "question",
-          question: "What haircut styles do you offer?"
-        },
-        {
-          label: "Other Questions",
-          action: "other"
-        }
-      ];
-
-      items.forEach(function (item) {
-
-        const button = document.createElement("button");
-
-        button.type = "button";
-        button.textContent = item.label;
-        button.dataset.action = item.action;
-
-        if (item.question) {
-          button.dataset.question = item.question;
-        }
-
-        menu.appendChild(button);
-
-      });
-
-      menuArea.appendChild(menu);
-
-      messages.scrollTop = messages.scrollHeight;
-    }
-
-    /* 予約情報サブメニュー */
-    function showBookingMenu() {
-
-      menuArea.innerHTML = "";
-
-      const title = document.createElement("p");
-      title.className = "hair-ai-menu-title";
-      title.textContent = "Booking Information";
-
-      menuArea.appendChild(title);
-
-      const menu = document.createElement("div");
-      menu.className = "hair-ai-menu";
-
-      const bookingButton = document.createElement("button");
-
-      bookingButton.type = "button";
-      bookingButton.textContent = "Book an Appointment";
-      bookingButton.dataset.action = "booking";
-
-      const informationButton = document.createElement("button");
-
-      informationButton.type = "button";
-      informationButton.textContent =
-        "Important Information Before Booking";
-
-      informationButton.dataset.action = "question";
-
-      informationButton.dataset.question =
-        "What should I know before booking an appointment?";
-
-      menu.appendChild(bookingButton);
-      menu.appendChild(informationButton);
-
-      menuArea.appendChild(menu);
-
-      const backButton = document.createElement("button");
-
-      backButton.type = "button";
-      backButton.className = "hair-ai-back";
-      backButton.textContent = "← Main Menu";
-      backButton.dataset.action = "mainmenu";
-
-      menuArea.appendChild(backButton);
-
-      messages.scrollTop = messages.scrollHeight;
-    }
-
-    /* 回答後のメインメニューボタン */
-    function showMainMenuButton() {
-
-      const button = document.createElement("button");
-
+    if (!button) {
+      button = document.createElement("button");
       button.type = "button";
       button.className = "hair-ai-main-menu";
       button.textContent = "Main Menu";
       button.dataset.action = "mainmenu";
-
-      menuArea.appendChild(button);
-
-      messages.scrollTop = messages.scrollHeight;
     }
 
-    /* メニュー操作 */
-    menuArea.addEventListener("click", function (event) {
+    /* 既存ボタンを再利用して末尾に移動 */
+    menuArea.appendChild(button);
 
-      const button = event.target.closest("button");
+    messages.scrollTop = messages.scrollHeight;
+  }
 
-      if (!button || pendingToken) return;
+  /* メインメニュー表示 */
+  function showMainMenu() {
 
-      const action = button.dataset.action;
+    menuArea.innerHTML = "";
 
-      if (action === "submenu") {
+    const title = document.createElement("p");
+    title.className = "hair-ai-menu-title";
+    title.textContent = "Choose a topic:";
 
-        showBookingMenu();
+    menuArea.appendChild(title);
 
-      } else if (action === "mainmenu") {
+    const menu = document.createElement("div");
+    menu.className = "hair-ai-menu";
 
-        showMainMenu();
-
-      } else if (action === "booking") {
-
-        window.open(
-          BOOKING_FORM_URL,
-          "_blank",
-          "noopener,noreferrer"
-        );
-
-      } else if (action === "location") {
-
-        window.open(
-          GOOGLE_MAPS_URL,
-          "_blank",
-          "noopener,noreferrer"
-        );
-
-      } else if (action === "other") {
-
-        addMessage(
-          "Please type your question below. I can help with salon-related questions.",
-          "bot"
-        );
-
-        input.focus();
-
-        showMainMenuButton();
-
-      } else if (action === "question") {
-
-        const question = button.dataset.question;
-
-        if (question) {
-          sendQuestion(question);
-        }
-
+    const items = [
+      {
+        label: "Haircut Price",
+        action: "price"
+      },
+      {
+        label: "Booking Information",
+        action: "submenu"
+      },
+      {
+        label: "Location",
+        action: "location"
+      },
+      {
+        label: "Haircut Styles",
+        action: "styles"
+      },
+      {
+        label: "Other Questions",
+        action: "other"
       }
+    ];
+
+    items.forEach(function (item) {
+
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.textContent = item.label;
+      button.dataset.action = item.action;
+
+      menu.appendChild(button);
 
     });
 
-    /* チャットを開く */
-    function openChat() {
+    menuArea.appendChild(menu);
 
-      panel.classList.add("is-open");
+    messages.scrollTop = messages.scrollHeight;
+  }
 
-      panel.setAttribute("aria-hidden", "false");
+  /* 料金案内 */
+  function showPriceAnswer() {
 
-      launcher.setAttribute("aria-expanded", "true");
+    addMessage("Haircut Price", "user");
+
+    addMessage(
+      "Haircut: 170 GEL\n\n" +
+      "Shampoo: +10 GEL (optional, with haircut only)\n" +
+      "Japanese hair mask treatment: +30 GEL (with haircut only)\n\n" +
+      "All haircuts are offered at the same price, regardless of hair length or volume.",
+      "bot"
+    );
+
+    showMainMenuButton();
+  }
+
+  /* ヘアスタイル案内 */
+  function showStylesAnswer() {
+
+    addMessage("Haircut Styles", "user");
+
+    addMessage(
+      "The available haircuts are as follows. All haircuts are offered at the same price.\n\n" +
+      "• Layered cuts\n" +
+      "• Bob styles\n" +
+      "• Wolf cuts\n" +
+      "• Medium and long hairstyles\n" +
+      "• Men's haircuts\n" +
+      "• Face-framing styles\n" +
+      "• Bangs\n\n" +
+      "The final style will be decided based on your hair condition, texture, and preferences.\n\n" +
+      "Reference photos are welcome but not required.",
+      "bot"
+    );
+
+    showMainMenuButton();
+  }
+
+  /* 予約前の注意事項 */
+  function showBookingInformation() {
+
+    addMessage("Important Information Before Booking", "user");
+
+    addMessage(
+      "Please read the following information before booking.\n\n" +
+
+      "PAYMENT\n" +
+      "Payment is accepted after the service by cash or bank transfer to a Georgian bank account.\n" +
+      "Credit card payments are not accepted.\n\n" +
+
+      "BOOKING\n" +
+      "Please use our online booking request form.\n\n" +
+      "Please submit your request at least one day in advance.\n\n" +
+      "Submitting the form does not confirm your appointment. The stylist will contact you to confirm your booking.\n\n" +
+
+      "Booking form:\n" +
+      BOOKING_FORM_URL,
+      "bot"
+    );
+
+    /* 予約フォームへのボタン */
+    const bookingButton = document.createElement("button");
+
+    bookingButton.type = "button";
+    bookingButton.className = "hair-ai-main-menu";
+    bookingButton.textContent = "Open Booking Form";
+    bookingButton.dataset.action = "booking";
+
+    menuArea.appendChild(bookingButton);
+
+    showMainMenuButton();
+  }
+
+  /* 予約情報サブメニュー */
+  function showBookingMenu() {
+
+    menuArea.innerHTML = "";
+
+    const title = document.createElement("p");
+    title.className = "hair-ai-menu-title";
+    title.textContent = "Booking Information";
+
+    menuArea.appendChild(title);
+
+    const menu = document.createElement("div");
+    menu.className = "hair-ai-menu";
+
+    const bookingButton = document.createElement("button");
+
+    bookingButton.type = "button";
+    bookingButton.textContent = "Book an Appointment";
+    bookingButton.dataset.action = "booking";
+
+    const informationButton = document.createElement("button");
+
+    informationButton.type = "button";
+    informationButton.textContent =
+      "Important Information Before Booking";
+    informationButton.dataset.action = "bookinginfo";
+
+    menu.appendChild(bookingButton);
+    menu.appendChild(informationButton);
+
+    menuArea.appendChild(menu);
+
+    const backButton = document.createElement("button");
+
+    backButton.type = "button";
+    backButton.className = "hair-ai-back";
+    backButton.textContent = "← Main Menu";
+    backButton.dataset.action = "mainmenu";
+
+    menuArea.appendChild(backButton);
+
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  /* メニュー操作 */
+  menuArea.addEventListener("click", function (event) {
+
+    const button = event.target.closest("button");
+
+    if (!button) return;
+
+    const action = button.dataset.action;
+
+    if (action === "submenu") {
+
+      showBookingMenu();
+
+    } else if (action === "mainmenu") {
+
+      showMainMenu();
+
+    } else if (action === "booking") {
+
+      window.open(
+        BOOKING_FORM_URL,
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+    } else if (action === "bookinginfo") {
+
+      showBookingInformation();
+
+    } else if (action === "location") {
+
+      window.open(
+        GOOGLE_MAPS_URL,
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+    } else if (action === "price") {
+
+      showPriceAnswer();
+
+    } else if (action === "styles") {
+
+      showStylesAnswer();
+
+    } else if (action === "other") {
+
+      addMessage(
+        "Please type your question below. I can help with salon-related questions.",
+        "bot"
+      );
+
+      showMainMenuButton();
+      input.focus();
 
     }
 
-    /* チャットを閉じる */
-    function closeChat() {
+  });
 
-      panel.classList.remove("is-open");
+  /* チャットを開く */
+  function openChat() {
 
-      panel.setAttribute("aria-hidden", "true");
-
-      launcher.setAttribute("aria-expanded", "false");
-
+    if (!menuArea.querySelector("button")) {
+      showMainMenu();
     }
 
-    launcher.addEventListener("click", openChat);
+    panel.classList.add("is-open");
+    panel.setAttribute("aria-hidden", "false");
+    launcher.setAttribute("aria-expanded", "true");
 
-    close.addEventListener("click", closeChat);
+  }
 
-    /* GASからの回答受信 */
-    window.addEventListener("message", function (event) {
+  /* チャットを閉じる */
+  function closeChat() {
 
-      const data = event.data;
+    panel.classList.remove("is-open");
+    panel.setAttribute("aria-hidden", "true");
+    launcher.setAttribute("aria-expanded", "false");
 
-      if (!data || data.type !== "HAIR_AI_RESPONSE") return;
+  }
 
-      if (!pendingToken || data.token !== pendingToken) return;
+  launcher.addEventListener("click", openChat);
+  close.addEventListener("click", closeChat);
 
-      clearTimeout(requestTimer);
+  /* GASからの回答受信 */
+  window.addEventListener("message", function (event) {
+
+    const data = event.data;
+
+    if (!data || data.type !== "HAIR_AI_RESPONSE") return;
+
+    if (!pendingToken || data.token !== pendingToken) return;
+
+    clearTimeout(requestTimer);
+
+    pendingToken = null;
+    send.disabled = false;
+
+    const result = data.result || {};
+
+    const answer =
+      result.answer ||
+      result.error ||
+      "Sorry, I couldn't process your question. Please try again.";
+
+    addMessage(answer, "bot");
+
+    showMainMenuButton();
+
+  });
+
+  /* GASへ質問を送信 */
+  function sendQuestion(question) {
+
+    if (!question || pendingToken) return;
+
+    addMessage(question, "user");
+
+    send.disabled = true;
+
+    pendingToken = (
+      window.crypto && crypto.randomUUID
+        ? crypto.randomUUID()
+        : String(Date.now()) + Math.random().toString(36).slice(2)
+    );
+
+    const requestForm = document.createElement("form");
+
+    requestForm.method = "POST";
+    requestForm.action = GAS_URL;
+    requestForm.target = "hairAiResponseFrame";
+    requestForm.style.display = "none";
+
+    const questionField = document.createElement("input");
+
+    questionField.type = "hidden";
+    questionField.name = "question";
+    questionField.value = question;
+
+    const tokenField = document.createElement("input");
+
+    tokenField.type = "hidden";
+    tokenField.name = "token";
+    tokenField.value = pendingToken;
+
+    requestForm.appendChild(questionField);
+    requestForm.appendChild(tokenField);
+
+    document.body.appendChild(requestForm);
+
+    requestForm.submit();
+
+    setTimeout(function () {
+      requestForm.remove();
+    }, 1000);
+
+    requestTimer = setTimeout(function () {
+
+      if (!pendingToken) return;
 
       pendingToken = null;
-
       send.disabled = false;
 
-      const result = data.result || {};
-
-      const answer =
-        result.answer ||
-        result.error ||
-        "Sorry, I couldn't process your question. Please try again.";
-
-      addMessage(answer, "bot");
+      addMessage(
+        "The response is taking longer than expected. Please try again.",
+        "bot"
+      );
 
       showMainMenuButton();
 
-    });
+    }, 30000);
 
-    /* GASへ質問を送信 */
-    function sendQuestion(question) {
+  }
 
-      if (!question || pendingToken) return;
+  /* 自由入力 */
+  form.addEventListener("submit", function (event) {
 
-      addMessage(question, "user");
+    event.preventDefault();
 
-      send.disabled = true;
+    const question = input.value.trim();
 
-      pendingToken = (
-        window.crypto && crypto.randomUUID
-          ? crypto.randomUUID()
-          : String(Date.now()) + Math.random().toString(36).slice(2)
-      );
+    if (!question || pendingToken) return;
 
-      const requestForm = document.createElement("form");
+    input.value = "";
 
-      requestForm.method = "POST";
-      requestForm.action = GAS_URL;
-      requestForm.target = "hairAiResponseFrame";
-      requestForm.style.display = "none";
+    sendQuestion(question);
 
-      const questionField = document.createElement("input");
+  });
 
-      questionField.type = "hidden";
-      questionField.name = "question";
-      questionField.value = question;
+  /* 初期メニュー表示 */
+  showMainMenu();
 
-      const tokenField = document.createElement("input");
-
-      tokenField.type = "hidden";
-      tokenField.name = "token";
-      tokenField.value = pendingToken;
-
-      requestForm.appendChild(questionField);
-
-      requestForm.appendChild(tokenField);
-
-      document.body.appendChild(requestForm);
-
-      requestForm.submit();
-
-      setTimeout(function () {
-        requestForm.remove();
-      }, 1000);
-
-      requestTimer = setTimeout(function () {
-
-        if (!pendingToken) return;
-
-        pendingToken = null;
-
-        send.disabled = false;
-
-        addMessage(
-          "The response is taking longer than expected. Please try again.",
-          "bot"
-        );
-
-        showMainMenuButton();
-
-      }, 30000);
-
-    }
-
-    /* 自由入力 */
-    form.addEventListener("submit", function (event) {
-
-      event.preventDefault();
-
-      const question = input.value.trim();
-
-      if (!question || pendingToken) return;
-
-      input.value = "";
-
-      sendQuestion(question);
-
-    });
-
-    /* 初期メニュー表示 */
-    showMainMenu();
-
-  })();
-  </script>
+})();
+</script>
 
 </body>
 </html>
