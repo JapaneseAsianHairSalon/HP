@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hair AI POST Test</title>
+</head>
+<body>
+  <h2>Hair AI Assistant - Connection Test</h2>
+
+  <form
+    action="https://script.google.com/macros/s/AKfycbwRPCFUUzjes0zyKvVyXIJxtuDAUMvi5FzpjqXFLALCsiAoIvoFAhuVvzEHBh0dxYFz/exec"
+    method="POST"
+    target="gasResponseFrame"
+  >
+    <input
+      type="hidden"
+      name="token"
+      value="hair-ai-test-2026"
+    >
+
+    <input
+      type="text"
+      name="question"
+      value="What is the haircut price?"
+      required
+    >
+
+    <button type="submit">Test Connection</button>
+  </form>
+
+  <iframe
+    name="gasResponseFrame"
+    id="gasResponseFrame"
+    style="display:none;"
+  ></iframe>
+
+  <h3>Response</h3>
+  <pre id="result">Waiting for response...</pre>
+
+  <script>
+    window.addEventListener("message", function(event) {
+      const data = event.data;
+
+      if (
+        !data ||
+        data.type !== "HAIR_AI_RESPONSE" ||
+        data.token !== "hair-ai-test-2026"
+      ) {
+        return;
+      }
+
+      document.getElementById("result").textContent =
+        JSON.stringify(data.result, null, 2);
+    });
+  </script>
+</body>
+</html>
