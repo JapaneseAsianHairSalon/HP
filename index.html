@@ -2,15 +2,19 @@
 <html lang="en">
 <head>
   <meta name="google-site-verification" content="_JBq9qy2bXgvfKQz6R5o8VAnWiuXSoj8scya3BA-Uog" />
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KH63X9GH"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KH63X9GH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Japanese Asian Hair Salon | Asian Hair Specialist in Marjanishvili, Tbilisi</title>
+
   <meta name="description" content="Asian hair salon in Marjanishvili, Tbilisi, Georgia. 13+ years of Tokyo experience. Thorough consultation with translation support, bone-structure haircuts, layers, wolf cuts, and effortless home styling. Cut 170 GEL.">
 
   <!-- SNSシェア用（OGP） -->
@@ -18,7 +22,7 @@
   <meta property="og:description" content="Asian hair specialist with 13+ years in Tokyo. Tailored bone-structure haircuts, layers, wolf cuts, and high home reproducibility in Marjanishvili, Tbilisi.">
   <meta property="og:type" content="website">
 
-  <!-- AI検索(GEO)・Google(SEO/MEO)専用 構造化データ（画面には表示されません） -->
+  <!-- AI検索(GEO)・Google(SEO/MEO)専用 構造化データ -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -75,7 +79,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --bg-color: #f9f7f4;
@@ -111,7 +117,7 @@
       color: inherit;
     }
 
-    /* 常にカット受付のみの料金と予約ボタンを表示する固定バー */
+    /* 固定ヘッダー */
     .sticky-header {
       position: fixed;
       top: 0;
@@ -188,7 +194,7 @@
       line-height: 1.25;
     }
 
-    /* 1. ファーストビュー */
+    /* ファーストビュー */
     .hero {
       text-align: center;
       padding: 96px 0 84px;
@@ -241,7 +247,7 @@
       color: #ffffff;
     }
 
-    /* 2. お悩みリスト */
+    /* お悩みリスト */
     .pain-list {
       list-style: none;
       max-width: 620px;
@@ -271,7 +277,7 @@
       font-weight: 600;
     }
 
-    /* 3. 強み・選ばれる理由 */
+    /* 強み・選ばれる理由 */
     .strength-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -302,7 +308,7 @@
       font-size: 0.96rem;
     }
 
-    /* 4. メニュー＆ポリシー */
+    /* メニュー＆ポリシー */
     .menu-card {
       background: var(--surface-color);
       border: 1px solid var(--border-color);
@@ -384,7 +390,7 @@
       line-height: 1.55;
     }
 
-    /* 5. ヘアスタイルギャラリー（2枚用・元比率そのまま表示） */
+    /* ヘアスタイルギャラリー */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -406,7 +412,7 @@
       display: block;
     }
 
-    /* 6. アクセス・SNS・予約 */
+    /* アクセス・SNS・予約 */
     .links-box {
       background: var(--surface-color);
       border: 1px solid var(--border-color);
@@ -431,7 +437,7 @@
       margin: 0 auto;
     }
 
-    /* にほんごカテゴリー枠 */
+    /* 日本語カテゴリー */
     .jp-category {
       margin-top: 36px;
       padding-top: 32px;
@@ -468,202 +474,277 @@
       border-top: 1px solid var(--border-color);
     }
 
-    /* スマホ表示用の調整 */
+    /* スマホ表示 */
     @media (max-width: 600px) {
       .sticky-header {
         padding: 0 14px;
       }
+
       .brand-mini {
         font-size: 0.95rem;
         line-height: 1.2;
       }
+
       .brand-mini br {
         display: inline;
       }
+
       .sticky-right {
         gap: 10px;
       }
+
       .sticky-price {
         font-size: 0.82rem;
       }
+
       .btn-small {
         padding: 7px 12px;
         font-size: 0.8rem;
       }
+
       .hero {
         padding: 76px 0 68px;
       }
+
       .hero h1 {
         font-size: 2.2rem;
       }
+
       section {
         padding: 52px 0;
       }
-      .pain-list, .strength-card, .menu-card, .links-box {
+
+      .pain-list,
+      .strength-card,
+      .menu-card,
+      .links-box {
         padding: 24px 20px;
       }
+
       .gallery-grid {
         grid-template-columns: 1fr;
         gap: 16px;
       }
+
       .menu-title {
         font-size: 1.08rem;
       }
+
       .menu-price {
         font-size: 1.05rem;
       }
     }
-/* Hair AI Chat Widget */
-/* Hair AI Chat Widget */
-.hair-ai-launcher {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 2000;
-  width: 64px;
-  height: 64px;
-  border: none;
-  border-radius: 50%;
-  background: #2d2b29;
-  color: #fff;
-  font-size: 26px;
-  cursor: pointer;
-  box-shadow: 0 4px 18px rgba(0,0,0,0.22);
-}
 
-.hair-ai-panel {
-  position: fixed;
-  right: 24px;
-  bottom: 100px;
-  z-index: 2000;
-  width: 380px;
-  height: 560px;
-  max-height: calc(100vh - 130px);
-  background: #fff;
-  border: 1px solid #e6e2da;
-  border-radius: 12px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
-  overflow: hidden;
-  display: none;
-  flex-direction: column;
-}
+    /* Hair AI Chat Widget */
+    .hair-ai-launcher {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 2000;
+      width: 64px;
+      height: 64px;
+      border: none;
+      border-radius: 50%;
+      background: #2d2b29;
+      color: #fff;
+      font-size: 26px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.22);
+    }
 
-.hair-ai-panel.is-open {
-  display: flex;
-}
+    .hair-ai-panel {
+      position: fixed;
+      right: 24px;
+      bottom: 100px;
+      z-index: 2000;
+      width: 380px;
+      height: 560px;
+      max-height: calc(100vh - 130px);
+      background: #fff;
+      border: 1px solid #e6e2da;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+    }
 
-.hair-ai-header {
-  height: 52px;
-  flex-shrink: 0;
-  background: #2d2b29;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 16px;
-  font-size: 14px;
-  font-weight: 600;
-}
+    .hair-ai-panel.is-open {
+      display: flex;
+    }
 
-.hair-ai-close {
-  background: transparent;
-  border: none;
-  color: #fff;
-  font-size: 26px;
-  cursor: pointer;
-}
+    .hair-ai-header {
+      height: 52px;
+      flex-shrink: 0;
+      background: #2d2b29;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      font-size: 14px;
+      font-weight: 600;
+    }
 
-.hair-ai-messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 16px;
-  background: #faf9f7;
-}
+    .hair-ai-close {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 26px;
+      cursor: pointer;
+    }
 
-.hair-ai-message {
-  max-width: 85%;
-  padding: 10px 12px;
-  margin-bottom: 12px;
-  border-radius: 12px;
-  font-size: 14px;
-  line-height: 1.5;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
+    .hair-ai-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      background: #faf9f7;
+    }
 
-.hair-ai-message.bot {
-  background: #fff;
-  border: 1px solid #e6e2da;
-  margin-right: auto;
-}
+    .hair-ai-message {
+      max-width: 85%;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
 
-.hair-ai-message.user {
-  background: #2d2b29;
-  color: #fff;
-  margin-left: auto;
-}
+    .hair-ai-message.bot {
+      background: #fff;
+      border: 1px solid #e6e2da;
+      margin-right: auto;
+    }
 
-.hair-ai-form {
-  display: flex;
-  gap: 8px;
-  padding: 12px;
-  border-top: 1px solid #e6e2da;
-  background: #fff;
-}
+    .hair-ai-message.user {
+      background: #2d2b29;
+      color: #fff;
+      margin-left: auto;
+    }
 
-.hair-ai-input {
-  flex: 1;
-  min-width: 0;
-  padding: 11px;
-  border: 1px solid #d8d3ca;
-  border-radius: 8px;
-  font-size: 14px;
-}
+    .hair-ai-form {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid #e6e2da;
+      background: #fff;
+    }
 
-.hair-ai-send {
-  padding: 0 16px;
-  border: none;
-  border-radius: 8px;
-  background: #2d2b29;
-  color: #fff;
-  cursor: pointer;
-}
+    .hair-ai-input {
+      flex: 1;
+      min-width: 0;
+      padding: 11px;
+      border: 1px solid #d8d3ca;
+      border-radius: 8px;
+      font-size: 14px;
+    }
 
-.hair-ai-send:disabled {
-  opacity: 0.5;
-  cursor: wait;
-}
+    .hair-ai-send {
+      padding: 0 16px;
+      border: none;
+      border-radius: 8px;
+      background: #2d2b29;
+      color: #fff;
+      cursor: pointer;
+    }
 
-@media (max-width: 600px) {
-  .hair-ai-launcher {
-    right: 16px;
-    bottom: 18px;
-    width: 58px;
-    height: 58px;
-  }
+    .hair-ai-send:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
 
-  .hair-ai-panel {
-    right: 10px;
-    bottom: 86px;
-    width: calc(100% - 20px);
-    height: 75vh;
-    max-height: 620px;
-  }
-}
+    /* Hair AI Assistant Menu */
+    .hair-ai-menu {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .hair-ai-menu button {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d8d3ca;
+      border-radius: 8px;
+      background: #fff;
+      color: #2d2b29;
+      font-size: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .hair-ai-menu button:hover {
+      background: #f0ede8;
+    }
+
+    .hair-ai-menu button:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+
+    .hair-ai-menu-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .hair-ai-back {
+      margin-top: 8px;
+      padding: 6px 0;
+      font-size: 13px;
+      color: #5c5852;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      text-decoration: underline;
+    }
+
+    .hair-ai-main-menu {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border: 1px solid #d8d3ca;
+      border-radius: 8px;
+      background: #fff;
+      color: #2d2b29;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .hair-ai-launcher {
+        right: 16px;
+        bottom: 18px;
+        width: 58px;
+        height: 58px;
+      }
+
+      .hair-ai-panel {
+        right: 10px;
+        bottom: 86px;
+        width: calc(100% - 20px);
+        height: 75vh;
+        max-height: 620px;
+      }
+    }
   </style>
 </head>
+
 <body>
 
-  <!-- スクロールしても常に表示されるバー -->
+  <!-- 固定ヘッダー -->
   <header class="sticky-header">
     <div class="brand-mini">Japanese Asian<br>Hair Salon</div>
+
     <div class="sticky-right">
       <span class="sticky-price">Cut Only: 170 GEL</span>
       <a href="https://tally.so/r/wQqARA" target="_blank" rel="noopener noreferrer" class="btn-small">Book Now</a>
     </div>
   </header>
 
-  <!-- 1. 見つけてくれてありがとう（上）＋ 店名（下） -->
+  <!-- ファーストビュー -->
   <section class="hero">
     <div class="container">
       <p class="hero-thanks">Thank you for finding us.</p>
@@ -672,10 +753,11 @@
     </div>
   </section>
 
-  <!-- 2. お悩みへの共感 -->
+  <!-- お悩みへの共感 -->
   <section>
     <div class="container">
       <h2 class="section-title">Do Any of These Sound Familiar?</h2>
+
       <ul class="pain-list">
         <li>You worry about the language barrier or aren't sure how to explain your ideal cut—like layers, a wolf cut, or bangs.</li>
         <li>Your current hairstyle feels bulky, heavy, or simply doesn't suit your face shape.</li>
@@ -686,21 +768,24 @@
     </div>
   </section>
 
-  <!-- 3. 強み・解決策 -->
+  <!-- 強み・解決策 -->
   <section>
     <div class="container">
       <h2 class="section-title">Why Choose Us</h2>
+
       <div class="strength-grid">
         <div class="strength-card">
           <span class="strength-num">01</span>
           <h3>Thorough Consultation &amp; No Language Barrier</h3>
           <p>Before picking up the scissors, we listen closely to your wishes—using full translation support whenever needed so language never gets in the way. By sharing a clear vision of the finished style together beforehand, you can feel confident and relaxed from the start.</p>
         </div>
+
         <div class="strength-card">
           <span class="strength-num">02</span>
           <h3>Asian Bone Structure &amp; Intentional Layer Design</h3>
           <p>Backed by 13+ years of experience in Tokyo and a deep understanding of Asian hair and bone structure, we don't just cut layers or a wolf cut blindly. We carefully explain where to shorten for volume and where to keep length for balance—tailoring every angle to your head shape.</p>
         </div>
+
         <div class="strength-card">
           <span class="strength-num">03</span>
           <h3>Lasting Home Reproducibility, Not Just a Blow-Dry</h3>
@@ -710,12 +795,13 @@
     </div>
   </section>
 
-  <!-- 4. メニュー＆料金 -->
+  <!-- メニュー＆料金 -->
   <section>
     <div class="container">
       <h2 class="section-title">New Client Haircut</h2>
+
       <div class="menu-card">
-        
+
         <div class="menu-item">
           <div class="menu-header">
             <span class="menu-title">①Cut</span>
@@ -753,12 +839,15 @@
 
         <div class="policy-box">
           <div class="policy-title">📌 Booking Policy (Please check)</div>
+
           <ul class="policy-list">
             <li>💳 Payment: Cash or Bank Transfer to Bank of Georgia (No credit cards)</li>
             <li>❌ Non-refundable: All payments are final</li>
             <li>📩 Confirmation: Booking is complete only after receiving my message via Email/Instagram</li>
+
             <li>
               ⏰ Late Fee: +10 GEL for every 15 mins late
+
               <span class="policy-note">
                 (Many streets around the salon are one-way, so depending on your direction, you may need to take a detour. Please be extra careful of traffic and rainy days when coming by taxi!)<br>
                 Since we rent the space by the hour, we truly appreciate your cooperation.
@@ -771,194 +860,479 @@
     </div>
   </section>
 
-  <!-- 5. ヘアスタイルギャラリー（2枚） -->
+  <!-- ヘアスタイルギャラリー -->
   <section>
     <div class="container">
       <h2 class="section-title">Hairstyle Gallery</h2>
+
       <div class="gallery-grid">
         <div class="gallery-item">
           <img src="tbilisi-georgiahair-before-after_20261123_214141_0000.png" alt="Asian hair salon before and after layer haircut and bangs in Marjanishvili Tbilisi">
         </div>
+
         <div class="gallery-item">
           <img src="tbilisi-georgia-hair-layer_20261123_214152_0000.png" alt="Asian hair styles, layer cut, wolf cut, and short haircut in Tbilisi">
         </div>
       </div>
     </div>
   </section>
+
+  <!-- アクセス・予約 -->
   <section>
     <div class="container">
       <h2 class="section-title">Booking &amp; Access</h2>
+
       <div class="links-box">
         <p class="area-badge">📍 Marjanishvili, Tbilisi, Georgia</p>
+
         <div class="links-grid">
           <a href="https://tally.so/r/wQqARA" target="_blank" rel="noopener noreferrer" class="btn-primary">Book Now (Booking Form)</a>
+
           <a href="https://maps.app.goo.gl/VDe1WdcsGXdvfSEZ8" target="_blank" rel="noopener noreferrer" class="btn-outline">📍 Open Location on Google Maps</a>
+
           <a href="https://www.instagram.com/akokoa?bqrl=MXFsbW15emp1MHZ3bQ==" target="_blank" rel="noopener noreferrer" class="btn-outline">Instagram (@akokoa)</a>
+
           <a href="https://youtube.com/@tbilisihair?si=8mz20eOh430ztwfv" target="_blank" rel="noopener noreferrer" class="btn-outline">YouTube (@tbilisihair)</a>
         </div>
+
         <div class="jp-category">
           <p class="jp-title">にほんご</p>
+
           <div class="links-grid">
             <a href="https://lin.ee/SwK0XKt" target="_blank" rel="noopener noreferrer" class="btn-line">LINE予約</a>
+
             <a href="https://x.com/biginingcca" target="_blank" rel="noopener noreferrer" class="btn-outline">X</a>
+
             <a href="https://note.com/thedreamroad/n/nf756a8fdfdc3" target="_blank" rel="noopener noreferrer" class="btn-outline">note</a>
-                      </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
+
   <footer>
     &copy; Japanese Asian Hair Salon — Marjanishvili, Tbilisi, Georgia
   </footer>
-<!-- Hair AI Chat Widget -->
-<button type="button" class="hair-ai-launcher" id="hairAiLauncher"
-  aria-label="Open Hair AI Assistant" aria-expanded="false">💬</button>
 
-<div class="hair-ai-panel" id="hairAiPanel" role="dialog"
-  aria-label="Hair AI Assistant" aria-hidden="true">
+  <!-- Hair AI Chat Widget -->
+  <button
+    type="button"
+    class="hair-ai-launcher"
+    id="hairAiLauncher"
+    aria-label="Open Hair AI Assistant"
+    aria-expanded="false"
+  >💬</button>
 
-  <div class="hair-ai-header">
-    <span>Hair AI Assistant</span>
-    <button type="button" class="hair-ai-close" id="hairAiClose"
-      aria-label="Close chat">×</button>
-  </div>
+  <div
+    class="hair-ai-panel"
+    id="hairAiPanel"
+    role="dialog"
+    aria-label="Hair AI Assistant"
+    aria-hidden="true"
+  >
 
-  <div class="hair-ai-messages" id="hairAiMessages">
-    <div class="hair-ai-message bot">
-      Hello! Welcome to Hair AI Assistant.
-      How can I help you today?
+    <div class="hair-ai-header">
+      <span>Hair AI Assistant</span>
+
+      <button
+        type="button"
+        class="hair-ai-close"
+        id="hairAiClose"
+        aria-label="Close chat"
+      >×</button>
     </div>
+
+    <div class="hair-ai-messages" id="hairAiMessages">
+
+      <div class="hair-ai-message bot">
+        Hello! Welcome to Hair AI Assistant.
+        How can I help you today?
+      </div>
+
+      <div id="hairAiMenuArea"></div>
+
+    </div>
+
+    <form class="hair-ai-form" id="hairAiForm">
+      <input
+        class="hair-ai-input"
+        id="hairAiInput"
+        type="text"
+        placeholder="Type your question..."
+        autocomplete="off"
+        required
+      >
+
+      <button
+        class="hair-ai-send"
+        id="hairAiSend"
+        type="submit"
+      >Send</button>
+    </form>
+
   </div>
 
-  <form class="hair-ai-form" id="hairAiForm">
-    <input
-      class="hair-ai-input"
-      id="hairAiInput"
-      type="text"
-      placeholder="Type your question..."
-      autocomplete="off"
-      required
-    >
-    <button class="hair-ai-send" id="hairAiSend" type="submit">
-      Send
-    </button>
-  </form>
-</div>
+  <!-- GASレスポンス受信用iframe -->
   <iframe
-  id="hairAiResponseFrame"
-  name="hairAiResponseFrame"
-  style="display:none;"
-></iframe>
+    id="hairAiResponseFrame"
+    name="hairAiResponseFrame"
+    style="display:none;"
+  ></iframe>
 
-<script>
-(function () {
-  const GAS_URL = "https://script.google.com/macros/s/AKfycbwRPCFUUzjes0zyKvVyXIJxtuDAUMvi5FzpjqXFLALCsiAoIvoFAhuVvzEHBh0dxYFz/exec";
+  <!-- Hair AI Assistant JavaScript -->
+  <script>
+  (function () {
 
-  const launcher = document.getElementById("hairAiLauncher");
-  const panel = document.getElementById("hairAiPanel");
-  const close = document.getElementById("hairAiClose");
-  const messages = document.getElementById("hairAiMessages");
-  const form = document.getElementById("hairAiForm");
-  const input = document.getElementById("hairAiInput");
-  const send = document.getElementById("hairAiSend");
+    const GAS_URL =
+      "https://script.google.com/macros/s/AKfycbwRPCFUUzjes0zyKvVyXIJxtuDAUMvi5FzpjqXFLALCsiAoIvoFAhuVvzEHBh0dxYFz/exec";
 
-  let pendingToken = null;
-  let requestTimer = null;
+    const BOOKING_FORM_URL = "https://tally.so/r/wQqARA";
 
-  function addMessage(text, type) {
-    const message = document.createElement("div");
-    message.className = "hair-ai-message " + type;
-    message.textContent = text;
-    messages.appendChild(message);
-    messages.scrollTop = messages.scrollHeight;
-  }
+    const GOOGLE_MAPS_URL =
+      "https://maps.app.goo.gl/VDe1WdcsGXdvfSEZ8";
 
-  function openChat() {
-    panel.classList.add("is-open");
-    panel.setAttribute("aria-hidden", "false");
-    launcher.setAttribute("aria-expanded", "true");
-  }
+    const launcher = document.getElementById("hairAiLauncher");
+    const panel = document.getElementById("hairAiPanel");
+    const close = document.getElementById("hairAiClose");
+    const messages = document.getElementById("hairAiMessages");
+    const menuArea = document.getElementById("hairAiMenuArea");
+    const form = document.getElementById("hairAiForm");
+    const input = document.getElementById("hairAiInput");
+    const send = document.getElementById("hairAiSend");
 
-  function closeChat() {
-    panel.classList.remove("is-open");
-    panel.setAttribute("aria-hidden", "true");
-    launcher.setAttribute("aria-expanded", "false");
-  }
+    let pendingToken = null;
+    let requestTimer = null;
 
-  launcher.addEventListener("click", openChat);
-  close.addEventListener("click", closeChat);
+    /* メッセージ表示 */
+    function addMessage(text, type) {
+      const message = document.createElement("div");
 
-  window.addEventListener("message", function (event) {
-    const data = event.data;
+      message.className = "hair-ai-message " + type;
+      message.textContent = text;
 
-    if (!data || data.type !== "HAIR_AI_RESPONSE") return;
-    if (!pendingToken || data.token !== pendingToken) return;
+      messages.insertBefore(message, menuArea);
 
-    clearTimeout(requestTimer);
-    pendingToken = null;
-    send.disabled = false;
+      messages.scrollTop = messages.scrollHeight;
+    }
 
-    const result = data.result || {};
-    const answer = result.answer || result.error ||
-      "Sorry, I couldn't process your question. Please try again.";
+    /* メインメニュー表示 */
+    function showMainMenu() {
 
-    addMessage(answer, "bot");
-  });
+      menuArea.innerHTML = "";
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
+      const title = document.createElement("p");
+      title.className = "hair-ai-menu-title";
+      title.textContent = "Choose a topic:";
 
-    const question = input.value.trim();
-    if (!question || pendingToken) return;
+      menuArea.appendChild(title);
 
-    addMessage(question, "user");
-    input.value = "";
-    send.disabled = true;
+      const menu = document.createElement("div");
+      menu.className = "hair-ai-menu";
 
-    pendingToken = (
-      window.crypto && crypto.randomUUID
-        ? crypto.randomUUID()
-        : String(Date.now()) + Math.random().toString(36).slice(2)
-    );
+      const items = [
+        {
+          label: "Haircut Price",
+          action: "question",
+          question: "How much is a haircut?"
+        },
+        {
+          label: "Booking Information",
+          action: "submenu"
+        },
+        {
+          label: "Location",
+          action: "location"
+        },
+        {
+          label: "Haircut Styles",
+          action: "question",
+          question: "What haircut styles do you offer?"
+        },
+        {
+          label: "Other Questions",
+          action: "other"
+        }
+      ];
 
-    const requestForm = document.createElement("form");
-    requestForm.method = "POST";
-    requestForm.action = GAS_URL;
-    requestForm.target = "hairAiResponseFrame";
-    requestForm.style.display = "none";
+      items.forEach(function (item) {
 
-    const questionField = document.createElement("input");
-    questionField.type = "hidden";
-    questionField.name = "question";
-    questionField.value = question;
+        const button = document.createElement("button");
 
-    const tokenField = document.createElement("input");
-    tokenField.type = "hidden";
-    tokenField.name = "token";
-    tokenField.value = pendingToken;
+        button.type = "button";
+        button.textContent = item.label;
+        button.dataset.action = item.action;
 
-    requestForm.appendChild(questionField);
-    requestForm.appendChild(tokenField);
-    document.body.appendChild(requestForm);
+        if (item.question) {
+          button.dataset.question = item.question;
+        }
 
-    requestForm.submit();
+        menu.appendChild(button);
 
-    setTimeout(function () {
-      requestForm.remove();
-    }, 1000);
+      });
 
-    requestTimer = setTimeout(function () {
-      if (!pendingToken) return;
+      menuArea.appendChild(menu);
+
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    /* 予約情報サブメニュー */
+    function showBookingMenu() {
+
+      menuArea.innerHTML = "";
+
+      const title = document.createElement("p");
+      title.className = "hair-ai-menu-title";
+      title.textContent = "Booking Information";
+
+      menuArea.appendChild(title);
+
+      const menu = document.createElement("div");
+      menu.className = "hair-ai-menu";
+
+      const bookingButton = document.createElement("button");
+
+      bookingButton.type = "button";
+      bookingButton.textContent = "Book an Appointment";
+      bookingButton.dataset.action = "booking";
+
+      const informationButton = document.createElement("button");
+
+      informationButton.type = "button";
+      informationButton.textContent =
+        "Important Information Before Booking";
+
+      informationButton.dataset.action = "question";
+
+      informationButton.dataset.question =
+        "What should I know before booking an appointment?";
+
+      menu.appendChild(bookingButton);
+      menu.appendChild(informationButton);
+
+      menuArea.appendChild(menu);
+
+      const backButton = document.createElement("button");
+
+      backButton.type = "button";
+      backButton.className = "hair-ai-back";
+      backButton.textContent = "← Main Menu";
+      backButton.dataset.action = "mainmenu";
+
+      menuArea.appendChild(backButton);
+
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    /* 回答後のメインメニューボタン */
+    function showMainMenuButton() {
+
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "hair-ai-main-menu";
+      button.textContent = "Main Menu";
+      button.dataset.action = "mainmenu";
+
+      menuArea.appendChild(button);
+
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    /* メニュー操作 */
+    menuArea.addEventListener("click", function (event) {
+
+      const button = event.target.closest("button");
+
+      if (!button || pendingToken) return;
+
+      const action = button.dataset.action;
+
+      if (action === "submenu") {
+
+        showBookingMenu();
+
+      } else if (action === "mainmenu") {
+
+        showMainMenu();
+
+      } else if (action === "booking") {
+
+        window.open(
+          BOOKING_FORM_URL,
+          "_blank",
+          "noopener,noreferrer"
+        );
+
+      } else if (action === "location") {
+
+        window.open(
+          GOOGLE_MAPS_URL,
+          "_blank",
+          "noopener,noreferrer"
+        );
+
+      } else if (action === "other") {
+
+        addMessage(
+          "Please type your question below. I can help with salon-related questions.",
+          "bot"
+        );
+
+        input.focus();
+
+        showMainMenuButton();
+
+      } else if (action === "question") {
+
+        const question = button.dataset.question;
+
+        if (question) {
+          sendQuestion(question);
+        }
+
+      }
+
+    });
+
+    /* チャットを開く */
+    function openChat() {
+
+      panel.classList.add("is-open");
+
+      panel.setAttribute("aria-hidden", "false");
+
+      launcher.setAttribute("aria-expanded", "true");
+
+    }
+
+    /* チャットを閉じる */
+    function closeChat() {
+
+      panel.classList.remove("is-open");
+
+      panel.setAttribute("aria-hidden", "true");
+
+      launcher.setAttribute("aria-expanded", "false");
+
+    }
+
+    launcher.addEventListener("click", openChat);
+
+    close.addEventListener("click", closeChat);
+
+    /* GASからの回答受信 */
+    window.addEventListener("message", function (event) {
+
+      const data = event.data;
+
+      if (!data || data.type !== "HAIR_AI_RESPONSE") return;
+
+      if (!pendingToken || data.token !== pendingToken) return;
+
+      clearTimeout(requestTimer);
 
       pendingToken = null;
+
       send.disabled = false;
-      addMessage(
-        "The response is taking longer than expected. Please try again.",
-        "bot"
+
+      const result = data.result || {};
+
+      const answer =
+        result.answer ||
+        result.error ||
+        "Sorry, I couldn't process your question. Please try again.";
+
+      addMessage(answer, "bot");
+
+      showMainMenuButton();
+
+    });
+
+    /* GASへ質問を送信 */
+    function sendQuestion(question) {
+
+      if (!question || pendingToken) return;
+
+      addMessage(question, "user");
+
+      send.disabled = true;
+
+      pendingToken = (
+        window.crypto && crypto.randomUUID
+          ? crypto.randomUUID()
+          : String(Date.now()) + Math.random().toString(36).slice(2)
       );
-    }, 30000);
-  });
-})();
-</script>
+
+      const requestForm = document.createElement("form");
+
+      requestForm.method = "POST";
+      requestForm.action = GAS_URL;
+      requestForm.target = "hairAiResponseFrame";
+      requestForm.style.display = "none";
+
+      const questionField = document.createElement("input");
+
+      questionField.type = "hidden";
+      questionField.name = "question";
+      questionField.value = question;
+
+      const tokenField = document.createElement("input");
+
+      tokenField.type = "hidden";
+      tokenField.name = "token";
+      tokenField.value = pendingToken;
+
+      requestForm.appendChild(questionField);
+
+      requestForm.appendChild(tokenField);
+
+      document.body.appendChild(requestForm);
+
+      requestForm.submit();
+
+      setTimeout(function () {
+        requestForm.remove();
+      }, 1000);
+
+      requestTimer = setTimeout(function () {
+
+        if (!pendingToken) return;
+
+        pendingToken = null;
+
+        send.disabled = false;
+
+        addMessage(
+          "The response is taking longer than expected. Please try again.",
+          "bot"
+        );
+
+        showMainMenuButton();
+
+      }, 30000);
+
+    }
+
+    /* 自由入力 */
+    form.addEventListener("submit", function (event) {
+
+      event.preventDefault();
+
+      const question = input.value.trim();
+
+      if (!question || pendingToken) return;
+
+      input.value = "";
+
+      sendQuestion(question);
+
+    });
+
+    /* 初期メニュー表示 */
+    showMainMenu();
+
+  })();
+  </script>
+
 </body>
 </html>
