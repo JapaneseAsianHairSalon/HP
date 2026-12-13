@@ -1287,32 +1287,40 @@
   launcher.addEventListener("click", openChat);
   close.addEventListener("click", closeChat);
 
-  /* GASからの回答受信 */
-  window.addEventListener("message", function (event) {
+ /* GASからの回答受信 */
+window.addEventListener("message", function (event) {
 
-    const data = event.data;
+  console.log("HAIR AI MESSAGE RECEIVED", event.origin, event.data);
 
-    if (!data || data.type !== "HAIR_AI_RESPONSE") return;
+  const data = event.data;
 
-    if (!pendingToken || data.token !== pendingToken) return;
+  if (!data || data.type !== "HAIR_AI_RESPONSE") return;
 
-    clearTimeout(requestTimer);
+  if (!pendingToken || data.token !== pendingToken) {
+    console.log("HAIR AI TOKEN MISMATCH", {
+      received: data.token,
+      expected: pendingToken
+    });
+    return;
+  }
 
-    pendingToken = null;
-    send.disabled = false;
+  clearTimeout(requestTimer);
 
-    const result = data.result || {};
+  pendingToken = null;
+  send.disabled = false;
 
-    const answer =
-      result.answer ||
-      result.error ||
-      "Sorry, I couldn't process your question. Please try again.";
+  const result = data.result || {};
 
-    addMessage(answer, "bot");
+  const answer =
+    result.answer ||
+    result.error ||
+    "Sorry, I couldn't process your question. Please try again.";
 
-    showMainMenuButton();
+  addMessage(answer, "bot");
 
-  });
+  showMainMenuButton();
+
+});
 
   /* GASへ質問を送信 */
   function sendQuestion(question) {
