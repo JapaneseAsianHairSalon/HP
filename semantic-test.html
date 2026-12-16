@@ -430,11 +430,13 @@
 
       } catch (error) {
 
-        console.error(error);
+        console.error("Model initialization failed:", error);
 
         status.textContent =
           "モデル読み込みエラー: " +
-          error.message;
+          (error.message || String(error));
+
+        testButton.disabled = true;
 
       }
 
