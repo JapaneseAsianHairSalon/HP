@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hair AI - Embedding Test</title>
+  <title>Hair AI - Semantic Matching Test</title>
+
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -13,7 +14,7 @@
       line-height: 1.6;
     }
 
-    textarea, input, button {
+    textarea, button {
       box-sizing: border-box;
       width: 100%;
       padding: 12px;
@@ -48,8 +49,8 @@
   <h2>Semantic Matching Test</h2>
 
   <p>
-    質問を入力して、登録済みの質問候補のうち
-    どれが意味的に近いと判断されるか確認します。
+    質問を入力すると、登録済みの回答内容の中から
+    意味が近いものを検索します。
   </p>
 
   <div id="status">モデルを読み込んでいます...</div>
@@ -70,6 +71,7 @@
   <div id="results"></div>
 
   <script type="module">
+
     import {
       AutoTokenizer,
       AutoModel
@@ -78,38 +80,155 @@
     const MODEL_NAME =
       "Horizon-Labs/multilingual-embedding-small";
 
+    // Existing salon answer categories
     const candidates = [
+
       {
         intent: "Booking",
-        question: "How can I make an appointment?"
+        question: "How can I book a haircut appointment?"
       },
       {
+        intent: "Booking confirmation",
+        question: "Has my appointment request been confirmed?"
+      },
+      {
+        intent: "Booking response",
+        question: "When will I receive a reply about my booking?"
+      },
+      {
+        intent: "Same-day booking",
+        question: "Can I book an appointment for today or walk in?"
+      },
+      {
+        intent: "Rescheduling",
+        question: "How can I change my appointment date?"
+      },
+      {
+        intent: "Changing appointment time",
+        question: "How can I change the time of my appointment?"
+      },
+      {
+        intent: "Cancellation",
+        question: "How can I cancel my appointment?"
+      },
+      {
+        intent: "Late arrival",
+        question: "What happens if I arrive late for my appointment?"
+      },
+
+      {
         intent: "Children's haircut",
-        question: "Do you cut children's hair?"
+        question: "Do you cut children's hair and is there an age limit?"
+      },
+      {
+        intent: "Men's haircut",
+        question: "Do you offer haircuts for men?"
+      },
+
+      {
+        intent: "Haircut price",
+        question: "How much does a regular haircut cost?"
       },
       {
         intent: "Payment",
-        question: "Do you accept card payments?"
+        question: "What payment methods do you accept? Can I pay by card?"
+      },
+
+      {
+        intent: "Haircut without shampoo",
+        question: "Can I get a haircut without having my hair shampooed?"
       },
       {
-        intent: "Haircut price",
-        question: "What is the price of a haircut?"
+        intent: "Haircut duration",
+        question: "How long does a haircut appointment take?"
       },
       {
-        intent: "Location",
-        question: "Where is the hair salon located?"
+        intent: "Major length change",
+        question: "How long does it take to change from long hair to short hair?"
+      },
+      {
+        intent: "Partial haircut",
+        question: "Can I get only my bangs, ends, or face framing trimmed?"
+      },
+      {
+        intent: "Chemical services",
+        question: "Do you offer hair coloring, bleaching, highlights, perms, or straightening?"
+      },
+
+      {
+        intent: "Hair treatment",
+        question: "What hair treatments do you offer and how much do they cost?"
+      },
+      {
+        intent: "Fade haircut",
+        question: "Can you do a fade haircut or a very short clipper cut?"
       },
       {
         intent: "Hairstyles",
-        question: "What haircut styles do you offer?"
+        question: "What haircut styles do you offer, such as layers, bob, or wolf cut?"
+      },
+      {
+        intent: "Consultation",
+        question: "Can I discuss and choose a suitable hairstyle before my haircut?"
+      },
+
+      {
+        intent: "Location",
+        question: "Where is the salon located and how can I find it?"
+      },
+      {
+        intent: "Parking",
+        question: "Is there parking available near the salon?"
+      },
+      {
+        intent: "Companion",
+        question: "Can someone accompany me or wait while I get my haircut?"
+      },
+      {
+        intent: "Stroller",
+        question: "Can I bring a baby stroller to the salon?"
+      },
+      {
+        intent: "Opening hours",
+        question: "What are your opening hours and available appointment times?"
+      },
+
+      {
+        intent: "Scalp care",
+        question: "How should I take care of my scalp?"
+      },
+      {
+        intent: "Hair loss",
+        question: "Why am I losing hair and how much daily hair shedding is normal?"
+      },
+      {
+        intent: "Dry scalp",
+        question: "What can I do about a dry, itchy, or flaky scalp?"
+      },
+      {
+        intent: "Oily scalp",
+        question: "How can I manage an oily scalp and greasy hair?"
+      },
+      {
+        intent: "Hair damage and frizz",
+        question: "How can I manage dry, damaged, frizzy, or difficult hair?"
+      },
+      {
+        intent: "Hair extensions",
+        question: "Can you cut my hair while hair extensions are attached?"
       }
+
     ];
 
-    const status = document.getElementById("status");
+    const status =
+      document.getElementById("status");
+
     const questionInput =
       document.getElementById("question");
+
     const testButton =
       document.getElementById("testButton");
+
     const results =
       document.getElementById("results");
 
@@ -118,6 +237,7 @@
     let candidateVectors;
 
     async function createEmbeddings(texts) {
+
       const encoded = await tokenizer(
         texts,
         {
@@ -136,6 +256,7 @@
     }
 
     function dotProduct(a, b, dimensions) {
+
       let score = 0;
 
       for (let i = 0; i < dimensions; i++) {
@@ -146,107 +267,149 @@
     }
 
     async function testQuestion() {
-      const question = questionInput.value.trim();
+
+      const question =
+        questionInput.value.trim();
 
       if (!question) {
-        status.textContent = "質問を入力してください。";
+        status.textContent =
+          "質問を入力してください。";
         return;
       }
 
       testButton.disabled = true;
-      status.textContent = "質問を分析しています...";
+
+      status.textContent =
+        "質問を分析しています...";
+
       results.innerHTML = "";
 
       try {
+
         const queryVector =
           await createEmbeddings([question]);
 
-        const dimensions = queryVector.dimensions;
-        const queryData = queryVector.data;
+        const dimensions =
+          queryVector.dimensions;
 
-        const ranked = candidates.map(function(item, index) {
-          const candidateData = candidateVectors.data;
-          const start = index * dimensions;
+        const queryData =
+          queryVector.data;
 
-          const candidateVector =
-            candidateData.slice(
-              start,
-              start + dimensions
-            );
+        const ranked = candidates.map(
+          function(item, index) {
 
-          return {
-            intent: item.intent,
-            question: item.question,
-            score: dotProduct(
-              queryData,
-              candidateVector,
-              dimensions
-            )
-          };
-        });
+            const candidateData =
+              candidateVectors.data;
+
+            const start =
+              index * dimensions;
+
+            const candidateVector =
+              candidateData.slice(
+                start,
+                start + dimensions
+              );
+
+            return {
+              intent: item.intent,
+              question: item.question,
+              score: dotProduct(
+                queryData,
+                candidateVector,
+                dimensions
+              )
+            };
+          }
+        );
 
         ranked.sort(function(a, b) {
           return b.score - a.score;
         });
 
         ranked.forEach(function(item, index) {
-          const div = document.createElement("div");
+
+          const div =
+            document.createElement("div");
+
           div.className = "result";
 
-          const title = document.createElement("strong");
+          const title =
+            document.createElement("strong");
+
           title.textContent =
             (index + 1) + ". " + item.intent;
 
-          const text = document.createElement("div");
-          text.textContent = item.question;
+          const text =
+            document.createElement("div");
 
-          const score = document.createElement("div");
+          text.textContent =
+            item.question;
+
+          const score =
+            document.createElement("div");
+
           score.className = "score";
+
           score.textContent =
-            "Similarity: " + item.score.toFixed(4);
+            "Similarity: " +
+            item.score.toFixed(4);
 
           div.appendChild(title);
           div.appendChild(text);
           div.appendChild(score);
 
           results.appendChild(div);
+
         });
 
         status.textContent =
           "照合完了。上位の候補ほど意味が近いと判定されています。";
 
       } catch (error) {
+
         console.error(error);
+
         status.textContent =
           "エラー: " + error.message;
+
       }
 
       testButton.disabled = false;
     }
 
     async function initialize() {
+
       try {
+
         status.textContent =
           "モデルを準備しています。初回はダウンロードに時間がかかります...";
 
         tokenizer =
-          await AutoTokenizer.from_pretrained(MODEL_NAME);
+          await AutoTokenizer.from_pretrained(
+            MODEL_NAME
+          );
 
         model =
           await AutoModel.from_pretrained(
             MODEL_NAME,
             {
               dtype: "q8",
+
               progress_callback: function(progress) {
+
                 if (
                   progress.status === "progress" &&
                   progress.file &&
                   progress.file.endsWith(".onnx")
                 ) {
+
                   status.textContent =
                     "モデルをダウンロード中: " +
-                    Math.round(progress.progress) + "%";
+                    Math.round(progress.progress) +
+                    "%";
+
                 }
+
               }
             }
           );
@@ -267,10 +430,15 @@
         testButton.disabled = false;
 
       } catch (error) {
+
         console.error(error);
+
         status.textContent =
-          "モデル読み込みエラー: " + error.message;
+          "モデル読み込みエラー: " +
+          error.message;
+
       }
+
     }
 
     testButton.addEventListener(
@@ -279,6 +447,7 @@
     );
 
     initialize();
+
   </script>
 
 </body>
