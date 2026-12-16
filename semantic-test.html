@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hair AI - Embedding Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 760px;
+      margin: 30px auto;
+      padding: 0 16px;
+      line-height: 1.6;
+    }
+
+    textarea, input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      font-size: 16px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    #status {
+      padding: 12px;
+      background: #f1f1f1;
+      margin: 16px 0;
+    }
+
+    .result {
+      border-bottom: 1px solid #ddd;
+      padding: 12px 0;
+    }
+
+    .score {
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Hair AI Assistant</h1>
+  <h2>Semantic Matching Test</h2>
+
+  <p>
+    質問を入力して、登録済みの質問候補のうち
+    どれが意味的に近いと判断されるか確認します。
+  </p>
+
+  <div id="status">モデルを読み込んでいます...</div>
+
+  <label for="question">テストする質問</label>
+
+  <textarea
+    id="question"
+    rows="3"
+    placeholder="例: How can I book?"
+  ></textarea>
+
+  <button id="testButton" disabled>
+    質問の意味を照合する
+  </button>
+
+  <h3>照合結果</h3>
+  <div id="results"></div>
+
+  <script type="module">
+    import {
+      AutoTokenizer,
+      AutoModel
+    } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3";
+
+    const MODEL_NAME =
+      "Horizon-Labs/multilingual-embedding-small";
+
+    const candidates = [
+      {
+        intent: "Booking",
+        question: "How can I make an appointment?"
+      },
+      {
+        intent: "Children's haircut",
+        question: "Do you cut children's hair?"
+      },
+      {
+        intent: "Payment",
+        question: "Do you accept card payments?"
+      },
+      {
+        intent: "Haircut price",
+        question: "What is the price of a haircut?"
+      },
+      {
+        intent: "Location",
+        question: "Where is the hair salon located?"
+      },
+      {
+        intent: "Hairstyles",
+        question: "What haircut styles do you offer?"
+      }
+    ];
+
+    const status = document.getElementById("status");
+    const questionInput =
+      document.getElementById("question");
+    const testButton =
+      document.getElementById("testButton");
+    const results =
+      document.getElementById("results");
+
+    let tokenizer;
+    let model;
+    let candidateVectors;
+
+    async function createEmbeddings(texts) {
+      const encoded = await tokenizer(
+        texts,
+        {
+          padding: true,
+          truncation: true,
+          max_length: 512
+        }
+      );
+
+      const output = await model(encoded);
+
+      return {
+        data: output.sentence_embedding.data,
+        dimensions: output.sentence_embedding.dims[1]
+      };
+    }
+
+    function dotProduct(a, b, dimensions) {
+      let score = 0;
+
+      for (let i = 0; i < dimensions; i++) {
+        score += a[i] * b[i];
+      }
+
+      return score;
+    }
+
+    async function testQuestion() {
+      const question = questionInput.value.trim();
+
+      if (!question) {
+        status.textContent = "質問を入力してください。";
+        return;
+      }
+
+      testButton.disabled = true;
+      status.textContent = "質問を分析しています...";
+      results.innerHTML = "";
+
+      try {
+        const queryVector =
+          await createEmbeddings([question]);
+
+        const dimensions = queryVector.dimensions;
+        const queryData = queryVector.data;
+
+        const ranked = candidates.map(function(item, index) {
+          const candidateData = candidateVectors.data;
+          const start = index * dimensions;
+
+          const candidateVector =
+            candidateData.slice(
+              start,
+              start + dimensions
+            );
+
+          return {
+            intent: item.intent,
+            question: item.question,
+            score: dotProduct(
+              queryData,
+              candidateVector,
+              dimensions
+            )
+          };
+        });
+
+        ranked.sort(function(a, b) {
+          return b.score - a.score;
+        });
+
+        ranked.forEach(function(item, index) {
+          const div = document.createElement("div");
+          div.className = "result";
+
+          const title = document.createElement("strong");
+          title.textContent =
+            (index + 1) + ". " + item.intent;
+
+          const text = document.createElement("div");
+          text.textContent = item.question;
+
+          const score = document.createElement("div");
+          score.className = "score";
+          score.textContent =
+            "Similarity: " + item.score.toFixed(4);
+
+          div.appendChild(title);
+          div.appendChild(text);
+          div.appendChild(score);
+
+          results.appendChild(div);
+        });
+
+        status.textContent =
+          "照合完了。上位の候補ほど意味が近いと判定されています。";
+
+      } catch (error) {
+        console.error(error);
+        status.textContent =
+          "エラー: " + error.message;
+      }
+
+      testButton.disabled = false;
+    }
+
+    async function initialize() {
+      try {
+        status.textContent =
+          "モデルを準備しています。初回はダウンロードに時間がかかります...";
+
+        tokenizer =
+          await AutoTokenizer.from_pretrained(MODEL_NAME);
+
+        model =
+          await AutoModel.from_pretrained(
+            MODEL_NAME,
+            {
+              dtype: "q8",
+              progress_callback: function(progress) {
+                if (
+                  progress.status === "progress" &&
+                  progress.file &&
+                  progress.file.endsWith(".onnx")
+                ) {
+                  status.textContent =
+                    "モデルをダウンロード中: " +
+                    Math.round(progress.progress) + "%";
+                }
+              }
+            }
+          );
+
+        status.textContent =
+          "候補の質問を準備しています...";
+
+        candidateVectors =
+          await createEmbeddings(
+            candidates.map(function(item) {
+              return item.question;
+            })
+          );
+
+        status.textContent =
+          "準備完了。質問を入力してテストできます。";
+
+        testButton.disabled = false;
+
+      } catch (error) {
+        console.error(error);
+        status.textContent =
+          "モデル読み込みエラー: " + error.message;
+      }
+    }
+
+    testButton.addEventListener(
+      "click",
+      testQuestion
+    );
+
+    initialize();
+  </script>
+
+</body>
+</html>
