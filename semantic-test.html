@@ -238,7 +238,28 @@ document.getElementById("status").textContent = "JavaScript起動確認";
     let model;
     let candidateVectors;
 
- async function createEmbeddings(texts) {
+async function createEmbeddings(texts) {
+
+  console.log("Embedding input:", texts);
+
+  const invalid = texts
+    .map(function(text, index) {
+      return {
+        index: index,
+        value: text
+      };
+    })
+    .filter(function(item) {
+      return typeof item.value !== "string" ||
+        item.value.trim() === "";
+    });
+
+  if (invalid.length > 0) {
+    console.error("Invalid candidate questions:", invalid);
+    throw new Error(
+      "Candidate question is missing. Check console."
+    );
+  }
 
   const encoded = await tokenizer(
     texts,
@@ -251,21 +272,11 @@ document.getElementById("status").textContent = "JavaScript起動確認";
 
   const output = await model(encoded);
 
-  console.log("Model output:", output);
-  console.log("Output keys:", Object.keys(output));
-
-  if (!output.sentence_embedding) {
-    throw new Error(
-      "sentence_embedding is missing. Check console output."
-    );
-  }
-
   return {
     data: output.sentence_embedding.data,
     dimensions: output.sentence_embedding.dims[1]
   };
 }
-
     function dotProduct(a, b, dimensions) {
 
       let score = 0;
