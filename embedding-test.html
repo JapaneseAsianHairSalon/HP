@@ -55,7 +55,10 @@
         const output = await model(inputs);
         const vectors = output.sentence_embedding.tolist();
         status.textContent = "Vector dimensions: " + vectors[0].length;
-result.textContent = "Vector dimensions: " + vectors[0].length;
+result.textContent =
+  "Vector dimensions: " + vectors[0].length + "\n\n" + report;
+
+status.textContent = "Test completed.";
         function similarity(a, b) {
           return a.reduce(function(sum, value, i) {
             return sum + value * b[i];
