@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embedding Model Test</title>
+</head>
+<body>
+  <h2>Horizon Labs Embedding Test</h2>
+  <p id="status">Loading model...</p>
+  <pre id="result"></pre>
+
+  <script type="module">
+    import {
+      AutoTokenizer,
+      AutoModel
+    } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
+
+    const status = document.getElementById("status");
+    const result = document.getElementById("result");
+
+    async function testEmbedding() {
+      try {
+        status.textContent = "Loading model. Please wait...";
+
+        const tokenizer =
+          await AutoTokenizer.from_pretrained(
+            "Horizon-Labs/multilingual-embedding-small"
+          );
+
+        const model =
+          await AutoModel.from_pretrained(
+            "Horizon-Labs/multilingual-embedding-small",
+            { dtype: "q8" }
+          );
+
+        status.textContent = "Model loaded. Testing languages...";
+
+        const sentences = [
+          "Can I pay by credit card?",
+          "カードで支払えますか？",
+          "Можно оплатить кредитной картой?",
+          "შესაძლებელია საკრედიტო ბარათით გადახდა?",
+          "What hairstyles do you recommend?"
+        ];
+
+        const inputs = await tokenizer(
+          sentences,
+          {
+            padding: true,
+            truncation: true
+          }
+        );
+
+        const output = await model(inputs);
+        const vectors = output.sentence_embedding.tolist();
+
+        function similarity(a, b) {
+          return a.reduce(function(sum, value, i) {
+            return sum + value * b[i];
+          }, 0);
+        }
+
+        let report = "";
+
+        for (let i = 1; i < 4; i++) {
+          report +=
+            sentences[i] + "\n" +
+            "Similarity: " +
+            similarity(vectors[0], vectors[i]).toFixed(4) +
+            "\n\n";
+        }
+
+        report +=
+          "Unrelated question comparison:\n" +
+          similarity(vectors[0], vectors[4]).toFixed(4);
+
+        result.textContent = report;
+        status.textContent = "Test completed.";
+
+      } catch (error) {
+        status.textContent = "Test failed.";
+        result.textContent = error.message;
+        console.error(error);
+      }
+    }
+
+    testEmbedding();
+  </script>
+</body>
+</html>
