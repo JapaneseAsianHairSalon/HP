@@ -76,8 +76,10 @@ result.textContent = "Vector dimensions: " + vectors[0].length;
           "Unrelated question comparison:\n" +
           similarity(vectors[0], vectors[4]).toFixed(4);
 
-        result.textContent = report;
-        status.textContent = "Test completed.";
+       result.textContent =
+  "Vector dimensions: " + vectors[0].length + "\n\n" + report;
+
+status.textContent = "Test completed.";
 
       } catch (error) {
         status.textContent = "Test failed.";
