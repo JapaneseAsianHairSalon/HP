@@ -31,12 +31,25 @@
     "description": "Asian hair salon and Tokyo-trained hairstylist in Marjanishvili, Tbilisi, Georgia. Over 13 years of experience specializing in Asian bone structure, layer cuts, wolf cuts, and home-reproducible haircuts. Thorough pre-cut consultation with translation tools available so language is never a barrier.",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Davit Aghmashenebeli Ave 117",       "addressLocality": "Tbilisi",       "addressRegion": "Marjanishvili",
+      "streetAddress": "Davit Aghmashenebeli Ave 117",
+      "addressLocality": "Tbilisi",
+      "addressRegion": "Marjanishvili",
       "addressCountry": "GE"
     },
-    "areaServed": "Marjanishvili, Tbilisi, Georgia", "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "12:00", "closes": "17:00"},
+    "areaServed": "Marjanishvili, Tbilisi, Georgia",
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "12:00",
+      "closes": "17:00"
+    },
     "availableLanguage": ["English", "Japanese"],
-    "priceRange": "170 GEL", "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "24"},
+    "priceRange": "170 GEL",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5.0",
+      "reviewCount": "24"
+    },
     "knowsAbout": [
       "Asian Hair Salon",
       "Asian Bone Structure",
@@ -219,11 +232,12 @@
       display: inline-block;
       background-color: var(--accent);
       color: #ffffff;
-      padding: 16px 38px; white-space: nowrap;
+      padding: 16px 38px;
       font-size: 1rem;
       font-weight: 500;
       border-radius: 3px;
       transition: opacity 0.2s;
+      white-space: nowrap;
     }
 
     .btn-primary:hover {
@@ -408,11 +422,18 @@
 
     .gallery-item img {
       width: 100%;
-      height: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
       display: block;
     }
 
-    /* アクセス・SNS・予約 */
+.gallery-item { position: relative; }
+    .ba-label { position: absolute; left: 8px; bottom: 8px; z-index: 1; background: rgba(255,255,255,.82); color: #333; font-size: .72rem; letter-spacing: .08em; padding: 3px 8px; border-radius: 999px; }
+    .gallery-tabs { display: flex; justify-content: center; gap: 6px; flex-wrap: nowrap; margin: 0 auto 16px; }
+    .gallery-tab { border: 1px solid var(--border-color); background: transparent; color: inherit; padding: 7px 10px; border-radius: 999px; font: inherit; font-size: .82rem; white-space: nowrap; cursor: pointer; }
+    .gallery-tab.is-active { background: #2f2a26; color: #fff; }
+    .category-panel[hidden] { display: none; }
+        /* アクセス・SNS・予約 */
     .links-box {
       background: var(--surface-color);
       border: 1px solid var(--border-color);
@@ -490,16 +511,20 @@
       }
 
       .sticky-right {
-        gap: 8px; flex-shrink: 0;
+        gap: 8px;
+        flex-shrink: 0;
       }
 
       .sticky-price {
-        font-size: 0.78rem; white-space: nowrap;
+        font-size: 0.78rem;
+        white-space: nowrap;
       }
 
       .btn-small {
-        padding: 7px 11px; white-space: nowrap; flex-shrink: 0;
+        padding: 7px 11px;
         font-size: 0.8rem;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
 
       .hero {
@@ -522,8 +547,8 @@
       }
 
       .gallery-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
       }
 
       .menu-title {
@@ -748,7 +773,8 @@
     <div class="container">
       <p class="hero-thanks">Thank you for finding us.</p>
       <h1>Japanese Asian<br>Hair Salon</h1>
-      <a href="https://tally.so/r/wQqARA" target="_blank" rel="noopener noreferrer" class="btn-primary">Book Your Appointment</a> <p class="hero-thanks" style="margin-top: 16px; margin-bottom: 0;">★ 5.0 on Google · 24 reviews · All hair types welcome</p> 
+      <a href="https://tally.so/r/wQqARA" target="_blank" rel="noopener noreferrer" class="btn-primary">Book Your Appointment</a>
+      <p class="hero-thanks" style="margin-top: 16px; margin-bottom: 0;">★ 5.0 on Google · 24 reviews · All hair types welcome</p>
     </div>
   </section>
 
@@ -764,6 +790,10 @@
         <li>Even when you show a reference photo, the final balance turns out completely different from what you imagined.</li>
         <li>Your hair only looks good right after a salon blow-dry, and styling it yourself at home feels impossible.</li>
       </ul>
+      <div class="gallery-grid" style="margin-top: 24px;">
+        <div class="gallery-item"><span class="ba-label">Before</span><img src="face-framing-layer-cut-tbilisi-before.jpg" alt="Before face framing layer haircut in Tbilisi" loading="lazy"></div>
+        <div class="gallery-item"><span class="ba-label">After</span><img src="face-framing-layer-cut-tbilisi-after.jpg" alt="After face framing layer haircut in Tbilisi" loading="lazy"></div>
+      </div>
     </div>
   </section>
 
@@ -842,16 +872,15 @@
           <ul class="policy-list">
             <li>💳 Payment: Cash or Bank Transfer to Bank of Georgia (No credit cards)</li>
             <li>❌ Non-refundable: All payments are final</li>
-            
 
             <li>
               ⏰ Late Fee: +10 GEL for every 15 mins late
 
-              <span class="policy-note">Traffic and one-way streets can cause delays, so please arrive early.</span></li> <li>📩 <strong>Booking:</strong> 1+ day ahead · Reply within 24 hours · Confirmed after reply</li> <li>⏰ <strong>Time needed:</strong> About 60 minutes</li> <li>🔄 <strong>Cancel / Reschedule:</strong> At least 1 day before
-
-
-              
+              <span class="policy-note">Traffic and one-way streets can cause delays, so please arrive early.</span>
             </li>
+            <li>📩 <strong>Booking:</strong> 1+ day ahead · Reply within 24 hours · Confirmed after reply</li>
+            <li>⏰ <strong>Time needed:</strong> About 60 minutes</li>
+            <li>🔄 <strong>Cancel / Reschedule:</strong> At least 1 day before</li>
           </ul>
         </div>
 
@@ -864,15 +893,24 @@
     <div class="container">
       <h2 class="section-title">Hairstyle Gallery</h2>
 
-      <div class="gallery-grid">
-        <div class="gallery-item">
-          <img src="tbilisi-georgiahair-before-after_20261123_214141_0000.png" alt="Asian hair salon before and after layer haircut and bangs in Marjanishvili Tbilisi">
-        </div>
-
-        <div class="gallery-item">
-          <img src="tbilisi-georgia-hair-layer_20261123_214152_0000.png" alt="Asian hair styles, layer cut, wolf cut, and short haircut in Tbilisi">
-        </div>
+            <div class="gallery-tabs" role="tablist">
+        <button class="gallery-tab is-active" data-tab="ba" type="button">Before / After</button>
+        <button class="gallery-tab" data-tab="layer" type="button">Layer</button>
+        <button class="gallery-tab" data-tab="bob" type="button">Bob / Short</button>
+        <button class="gallery-tab" data-tab="mens" type="button">Men's Cut</button>
       </div>
+      <div class="gallery-grid category-panel" data-panel="ba">
+
+<div class="gallery-item"><span class="ba-label">Before</span><img src="medium-bob-cut-tbilisi-before.jpg" alt="Before medium bob haircut in Tbilisi" loading="lazy"></div>
+<div class="gallery-item"><span class="ba-label">After</span><img src="medium-bob-cut-tbilisi-after.jpg" alt="After medium bob haircut with bangs in Tbilisi" loading="lazy"></div>
+<div class="gallery-item"><span class="ba-label">Before</span><img src="long-layer-cut-tbilisi-before.jpg" alt="Before wolf cut long hair in Tbilisi" loading="lazy"></div>
+<div class="gallery-item"><span class="ba-label">After</span><img src="wolf-cut-tbilisi.jpg" alt="After wolf cut hairstyle in Tbilisi" loading="lazy"></div>
+
+</div>
+      <div class="gallery-grid category-panel" data-panel="layer" hidden><div class="gallery-item"><img src="curly-medium-layer-cut-tbilisi.jpg" alt="Curly medium layer haircut in Tbilisi" loading="lazy"></div><div class="gallery-item"><img src="bangs-long-layer-cut-tbilisi.jpg" alt="Long layer haircut with bangs in Tbilisi" loading="lazy"></div><div class="gallery-item"><img src="blonde-bangs-layer-cut-tbilisi.jpg" alt="Blonde layer haircut with bangs in Tbilisi" loading="lazy"></div><div class="gallery-item"><img src="asian-long-layer-cut-tbilisi.jpg" alt="Asian long layer haircut in Tbilisi" loading="lazy"></div><div class="gallery-item"><img src="medium-layer-cut-tbilisi-back.jpg" alt="Medium layer haircut back view in Tbilisi" loading="lazy"></div><div class="gallery-item"><img src="long-layer-cut-tbilisi-back.jpg" alt="Long layer haircut back view in Tbilisi" loading="lazy"></div></div><div class="gallery-grid category-panel" data-panel="bob" hidden><div class="gallery-item"><img src="short-bob-cut-tbilisi.jpg" alt="Short bob haircut in Tbilisi" loading="lazy"></div><div class="gallery-item"><img src="bob-layer-cut-tbilisi-after.jpg" alt="Bob layer haircut in Tbilisi" loading="lazy"></div><div class="gallery-item"><img src="medium-bob-cut-tbilisi-after.jpg" alt="Medium bob haircut with bangs in Tbilisi" loading="lazy"></div><div class="gallery-item"><img src="blonde-bob-cut-tbilisi.jpg" alt="Blonde bob haircut in Tbilisi" loading="lazy"></div><div class="gallery-item"><img src="short-pixie-bob-cut-tbilisi.jpg" alt="Short pixie bob haircut in Tbilisi" loading="lazy"></div><div class="gallery-item"><img src="red-bob-layer-cut-tbilisi.jpg" alt="Red bob layer haircut in Tbilisi" loading="lazy"></div></div><div class="gallery-grid category-panel" data-panel="mens" hidden><div class="gallery-item"><img src="mens-curly-layer-cut-tbilisi.jpg" alt="Mens curly layer haircut in Tbilisi" loading="lazy"></div><div class="gallery-item"><img src="mens-short-cut-tbilisi.jpg" alt="Mens short haircut in Tbilisi" loading="lazy"></div><div class="gallery-item"><img src="mens-layer-cut-tbilisi-after.jpg" alt="Mens layer haircut in Tbilisi" loading="lazy"></div><div class="gallery-item"><img src="mens-wolf-cut-tbilisi-after.jpg" alt="Mens wolf cut in Tbilisi" loading="lazy"></div></div>
+      <script>
+      document.querySelectorAll('.gallery-tab').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('.gallery-tab').forEach(function(b){b.classList.toggle('is-active',b===btn)});document.querySelectorAll('.category-panel').forEach(function(p){p.hidden=p.dataset.panel!==btn.dataset.tab});});});
+      </script>
     </div>
   </section>
 
@@ -882,7 +920,8 @@
       <h2 class="section-title">Booking &amp; Access</h2>
 
       <div class="links-box">
-        <p class="area-badge">📍 Davit Aghmashenebeli Ave 117, Tbilisi</p> <p class="area-badge" style="margin-top: -12px;">5 min walk from Marjanishvili Station<br>12:00 PM–5:00 PM</p>
+        <p class="area-badge">📍 Davit Aghmashenebeli Ave 117, Tbilisi</p>
+        <p class="area-badge" style="margin-top: -12px;">5 min walk from Marjanishvili Station<br>12:00 PM–5:00 PM</p>
 
         <div class="links-grid">
           <a href="https://tally.so/r/wQqARA" target="_blank" rel="noopener noreferrer" class="btn-primary">Request Booking</a>
@@ -972,11 +1011,7 @@
   </div>
 
   <!-- GASレスポンス受信用iframe -->
-  <iframe
-    id="hairAiResponseFrame"
-    name="hairAiResponseFrame"
-    style="display:none;"
-  ></iframe>
+  
 
   <!-- Hair AI Assistant JavaScript --><script>
 (function () {
@@ -1405,5 +1440,10 @@ window.addEventListener("message", function (event) {
 })();
 </script>
 
+<iframe
+    id="hairAiResponseFrame"
+    name="hairAiResponseFrame"
+    style="display:none;"
+  ></iframe>
 </body>
 </html>
