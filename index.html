@@ -1016,8 +1016,7 @@
   <!-- Hair AI Assistant JavaScript --><script>
 (function () {
 
-  const GAS_URL =
-    "https://script.google.com/macros/s/AKfycbwRPCFUUzjes0zyKvVyXIJxtuDAUMvi5FzpjqXFLALCsiAoIvoFAhuVvzEHBh0dxYFz/exec";
+  const WORKER_URL = "https://rapid-term-cf44.jpgirltbilisi2025.workers.dev";
 
   const BOOKING_FORM_URL = "https://tally.so/r/wQqARA";
 
@@ -1371,31 +1370,7 @@ window.addEventListener("message", function (event) {
         : String(Date.now()) + Math.random().toString(36).slice(2)
     );
 
-    const requestForm = document.createElement("form");
-
-    requestForm.method = "POST";
-    requestForm.action = GAS_URL;
-    requestForm.target = "hairAiResponseFrame";
-    requestForm.style.display = "none";
-
-    const questionField = document.createElement("input");
-
-    questionField.type = "hidden";
-    questionField.name = "question";
-    questionField.value = question;
-
-    const tokenField = document.createElement("input");
-
-    tokenField.type = "hidden";
-    tokenField.name = "token";
-    tokenField.value = pendingToken;
-
-    requestForm.appendChild(questionField);
-    requestForm.appendChild(tokenField);
-
-    document.body.appendChild(requestForm);
-
-    requestForm.submit();
+    fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:question})}).then(function(r){return r.json()}).then(function(data){clearTimeout(requestTimer);pendingToken=null;send.disabled=false;addMessage(data.answer||"Sorry, please try again.","bot");showMainMenuButton();}).catch(function(){clearTimeout(requestTimer);pendingToken=null;send.disabled=false;addMessage("Sorry, please try again.","bot");showMainMenuButton();});
 
     setTimeout(function () {
       requestForm.remove();
