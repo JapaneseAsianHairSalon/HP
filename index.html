@@ -1036,7 +1036,8 @@
   let requestTimer = null;
 
   /* メッセージ表示 */
-  function addMessage(text, type) {
+  function linkify(t){return String(t).replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');}
+function addMessage(text, type) {
     const message = document.createElement("div");
 
     message.className = "hair-ai-message " + type;
@@ -1370,7 +1371,7 @@ window.addEventListener("message", function (event) {
         : String(Date.now()) + Math.random().toString(36).slice(2)
     );
 
-    fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:question})}).then(function(r){return r.json()}).then(function(data){clearTimeout(requestTimer);pendingToken=null;send.disabled=false;addMessage(data.answer||"Sorry, please try again.","bot");showMainMenuButton();}).catch(function(){clearTimeout(requestTimer);pendingToken=null;send.disabled=false;addMessage("Sorry, please try again.","bot");showMainMenuButton();});
+    fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:question})}).then(function(r){return r.json()}).then(function(data){clearTimeout(requestTimer);pendingToken=null;send.disabled=false;addMessage(linkify(data.answer)||"Sorry, please try again.","bot");showMainMenuButton();}).catch(function(){clearTimeout(requestTimer);pendingToken=null;send.disabled=false;addMessage("Sorry, please try again.","bot");showMainMenuButton();});
 
     setTimeout(function () {
       requestForm.remove();
